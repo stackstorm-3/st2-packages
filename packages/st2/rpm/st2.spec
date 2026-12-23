@@ -18,7 +18,7 @@
 Epoch: %{epoch}
 %endif
 
-Requires: openssl-devel, libffi-devel, git, pam, openssh-server, openssh-clients, bash, setup
+Requires: openssl-devel, libffi-devel, git, pam, openssh-server, openssh-clients, bash, setup, sudo
 Requires: python%{pyver}-devel
 
 BuildRequires: python%{pyver}-devel
@@ -102,6 +102,7 @@ Conflicts: st2common
   # Remove st2 logrotate config, since there's no analog of apt-get purge available
   if [ $1 -eq 0 ]; then
     rm -f /etc/logrotate.d/st2
+    rm -f /etc/sudoers.d/st2
   fi
 
 %files
