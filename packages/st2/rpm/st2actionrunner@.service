@@ -8,6 +8,8 @@ Type=simple
 User=st2
 Group=st2packs
 UMask=002
+CacheDirectory=st2
+Environment="HOME=/var/cache/st2"
 Environment="DAEMON_ARGS=--config-file /etc/st2/st2.conf"
 Environment="WORKERID=%i"
 EnvironmentFile=-/etc/sysconfig/st2actionrunner
